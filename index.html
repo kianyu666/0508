@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'">
+  <title>番茄闹钟</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>🍅 番茄闹钟</h1>
+    </header>
+
+    <div class="timer-section">
+      <div class="progress-ring-container">
+        <svg class="progress-ring" width="260" height="260">
+          <circle class="progress-ring-bg" cx="130" cy="130" r="120"></circle>
+          <circle class="progress-ring-fill" cx="130" cy="130" r="120" id="progressRing"></circle>
+        </svg>
+        <div class="time-display" id="timeDisplay">25:00</div>
+      </div>
+
+      <div class="session-info">
+        <span class="session-label" id="sessionLabel">工作时间</span>
+        <span class="pomodoro-count">第 <span id="pomodoroCount">1</span> 个番茄</span>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="btn btn-primary" id="startBtn">开始</button>
+      <button class="btn btn-secondary" id="resetBtn">重置</button>
+      <button class="btn btn-secondary" id="skipBtn">跳过</button>
+    </div>
+
+    <div class="settings-toggle">
+      <button class="settings-btn" id="settingsBtn">⚙️ 设置</button>
+    </div>
+
+    <div class="settings-panel" id="settingsPanel">
+      <div class="setting-item">
+        <label>工作时长 (分钟)</label>
+        <input type="number" id="workTime" min="1" max="60" value="25">
+      </div>
+      <div class="setting-item">
+        <label>短休息 (分钟)</label>
+        <input type="number" id="shortBreak" min="1" max="30" value="5">
+      </div>
+      <div class="setting-item">
+        <label>长休息 (分钟)</label>
+        <input type="number" id="longBreak" min="1" max="60" value="15">
+      </div>
+      <div class="setting-item">
+        <label>长休息间隔</label>
+        <input type="number" id="longBreakInterval" min="1" max="10" value="4">
+      </div>
+      <button class="btn btn-primary" id="saveSettings">保存设置</button>
+    </div>
+
+    <footer class="footer">
+      <span>今日完成: <span id="todayCount">0</span> 个番茄</span>
+    </footer>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
